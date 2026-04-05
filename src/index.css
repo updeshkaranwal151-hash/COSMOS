@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Deep space dark theme */
+    --background: 230 50% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 230 45% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 230 45% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Electric cyan - starlight */
+    --primary: 195 100% 50%;
+    --primary-foreground: 230 50% 5%;
+
+    /* Deep purple secondary */
+    --secondary: 260 60% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 230 30% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Warm solar accent */
+    --accent: 35 100% 55%;
+    --accent-foreground: 230 50% 5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 30% 18%;
+    --input: 230 30% 15%;
+    --ring: 195 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom cosmic tokens */
+    --cosmic-glow: 195 100% 50%;
+    --solar-glow: 35 100% 55%;
+    --nebula: 280 80% 40%;
+    --deep-space: 230 50% 3%;
+    --star-white: 60 10% 95%;
+    
+    /* Gradients */
+    --gradient-cosmic: linear-gradient(135deg, hsl(230 50% 5%) 0%, hsl(260 60% 12%) 50%, hsl(230 50% 8%) 100%);
+    --gradient-glow: linear-gradient(180deg, hsl(195 100% 50% / 0.2) 0%, transparent 100%);
+    --gradient-solar: linear-gradient(135deg, hsl(35 100% 55%) 0%, hsl(15 100% 50%) 100%);
+    --gradient-button: linear-gradient(135deg, hsl(195 100% 50%) 0%, hsl(200 100% 40%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(230 45% 10%) 0%, hsl(230 45% 6%) 100%);
+    
+    /* Shadows */
+    --shadow-glow: 0 0 30px hsl(195 100% 50% / 0.3);
+    --shadow-solar: 0 0 40px hsl(35 100% 55% / 0.4);
+    --shadow-card: 0 8px 32px hsl(230 50% 5% / 0.6);
+    --shadow-elevated: 0 20px 60px hsl(230 50% 3% / 0.8);
+
+    --sidebar-background: 230 45% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 195 100% 50%;
+    --sidebar-primary-foreground: 230 50% 5%;
+    --sidebar-accent: 260 60% 20%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 230 30% 18%;
+    --sidebar-ring: 195 100% 50%;
+  }
+
+  .dark {
+    --background: 230 50% 5%;
+    --foreground: 210 40% 98%;
+    --card: 230 45% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 230 45% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 195 100% 50%;
+    --primary-foreground: 230 50% 5%;
+    --secondary: 260 60% 20%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 230 30% 15%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 35 100% 55%;
+    --accent-foreground: 230 50% 5%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 230 30% 18%;
+    --input: 230 30% 15%;
+    --ring: 195 100% 50%;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer components {
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.5), 0 0 40px hsl(var(--primary) / 0.3), 0 0 80px hsl(var(--primary) / 0.2);
+  }
+
+  .text-glow-subtle {
+    text-shadow: 0 0 10px hsl(var(--foreground) / 0.3), 0 0 20px hsl(var(--foreground) / 0.1);
+  }
+
+  .text-glow-solar {
+    text-shadow: 0 0 20px hsl(var(--accent) / 0.5), 0 0 40px hsl(var(--accent) / 0.3);
+  }
+
+  .card-cosmic {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border));
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(10px);
+  }
+
+  .card-cosmic:hover {
+    border-color: hsl(var(--primary) / 0.3);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-border {
+    position: relative;
+  }
+
+  .glow-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .glow-border:hover::before {
+    opacity: 1;
+  }
+
+  .stars-bg {
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, hsl(var(--star-white)), transparent),
+      radial-gradient(2px 2px at 40px 70px, hsl(var(--star-white) / 0.8), transparent),
+      radial-gradient(1px 1px at 90px 40px, hsl(var(--star-white)), transparent),
+      radial-gradient(2px 2px at 130px 80px, hsl(var(--star-white) / 0.6), transparent),
+      radial-gradient(1px 1px at 160px 120px, hsl(var(--star-white)), transparent),
+      radial-gradient(2px 2px at 200px 50px, hsl(var(--star-white) / 0.7), transparent),
+      radial-gradient(1px 1px at 250px 160px, hsl(var(--star-white)), transparent),
+      radial-gradient(2px 2px at 300px 90px, hsl(var(--star-white) / 0.5), transparent);
+    background-size: 350px 200px;
+    animation: twinkle 8s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.3); }
+    50% { box-shadow: 0 0 40px hsl(var(--primary) / 0.6); }
+  }
+
+  @keyframes orbit {
+    from { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  .animate-orbit {
+    animation: orbit 20s linear infinite;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
